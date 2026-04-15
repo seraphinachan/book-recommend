@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: recommend
+
+server:
+  port: 8080
+
+groq:
+  api:
+    key: ${GROQ_API_KEY} # 환경변수로 관리
+
+library:
+  api:
+    key: ${LIBRARY_API_KEY:} # 국립중앙도서관 API 키, 환경변수로 관리
+    url: https://www.nl.go.kr/NL/search/openApi/search.do
+datalibrary:
+  api: 
+    key: ${DATA_LIBRARY_API_KEY} 
+    url: https://data4library.kr/api
+aladin:
+  api: 
+    key: ${ALADIN_API_KEY} # 알라딘 TTB API 키, 환경변수로 관리
