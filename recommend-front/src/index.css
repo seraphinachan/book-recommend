@@ -1,0 +1,476 @@
+:root {
+  --bg: #f5f4f0;
+  --surface: #ffffff;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-light: #eef2ff;
+  --text: #1e1b4b;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --border: #e5e7eb;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.07);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  --radius: 14px;
+  --radius-sm: 8px;
+  /* font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  font-family: 'Noto Sans KR', Inter, system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: block;
+  line-height: 1.6;
+}
+
+/* 페이지 전체 레이아웃 */
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 52px 20px 80px;
+}
+
+/* 헤더 */
+.page-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.page-header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.page-header p {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* 입력 카드 */
+.input-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.section-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+/* 책 입력 필드 */
+.book-input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  background: #fafafa;
+  margin-bottom: 8px;
+  transition: border-color 0.2s, background 0.2s;
+  display: block;
+}
+
+.book-input:last-child {
+  margin-bottom: 0;
+}
+
+.book-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: #fff;
+}
+
+.book-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* 장르 버튼 */
+.genre-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.genre-btn {
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-family: inherit;
+  font-weight: 500;
+  background: #fff;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.genre-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.genre-btn.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* 추천 버튼 */
+.submit-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.3px;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 에러 메시지 */
+.error-msg {
+  color: #ef4444;
+  font-size: 0.875rem;
+  margin-top: 10px;
+  padding: 10px 14px;
+  background: #fef2f2;
+  border-radius: var(--radius-sm);
+  border: 1px solid #fecaca;
+}
+
+/* 결과 섹션 */
+.result-section {
+  margin-top: 40px;
+}
+
+.result-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  padding-left: 4px;
+}
+
+/* 도서 카드 */
+.book-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid var(--primary);
+  transition: box-shadow 0.2s;
+}
+
+.book-card:hover {
+  box-shadow: var(--shadow);
+}
+
+.book-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.book-card-author {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+
+.book-card-reason {
+  font-size: 0.9rem;
+  color: #374151;
+  line-height: 1.75;
+  margin-bottom: 18px;
+}
+
+.book-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-outline {
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.15s;
+}
+
+.btn-primary-soft {
+  padding: 8px 16px; 
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-primary-soft:hover:not(:disabled) {
+  background: #e0e7ff;
+}
+
+.btn-primary-soft:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 도서관 검색 결과 */ 
+.library-result {
+  margin-top: 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+}
+
+.library-results-count {
+  font-size: 0.825rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.library-item {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.library-item:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.library-item-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.library-item-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.library-item-link {
+  font-size: 0.8rem;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* 내 도서관 찾기 패널 */
+.local-search-panel {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.local-select {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family:inherit;
+  color: var(--text);
+  background: #fff;
+  sursor: pointer;
+}
+
+/* 소장 여부 결과 */
+.availability-result {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+}
+
+.availability-result.has-book {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.availability-lib {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.availability-status {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.availability-loan {
+  font-size: 0.875rem;
+  margin-top: 4px;
+  color: var(--text-secondary);
+}
+
+.availability-notice {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  opacity: 0.7;
+}
+
+/* -- 책 입력 자동완성 -- */
+.book-input-wrap {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.suggestion-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0, 0.1);
+  list-style: none;
+  margin: 4px 0 0 0;
+  padding: 4px 0;
+  z-index: 100;
+  max-height: 240px; 
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  display: flex;
+  flex-direction: column; 
+  padding: 8px 14px;
+  cursor: pointer;
+  gap: 2px;
+}
+
+.suggestion-item:hover {
+  background: var(--bg);
+}
+
+.suggestion-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.suggestion-author {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* -- 키워드 힌트 텍스트 -- */
+.keyword-hint {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}

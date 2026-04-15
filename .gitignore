@@ -1,0 +1,20 @@
+# API 키 환경변수 파일
+recommend/env.sh
+env.sh
+
+# 빌드 산출물
+recommend/build/
+recommend/.gradle/
+
+# 프론트엔드
+recommend-front/node_modules/
+recommend-front/dist/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
